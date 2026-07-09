@@ -13,22 +13,22 @@ $.ajaxSetup({
 function showSuccess(text) {
 	var successAlert = $('#successAlert');
 	successAlert.text(text);
-	successAlert.removeClass('hidden');
+	successAlert.removeClass('d-none');
 }
 
 function showFailure(text) {
 	var failureAlert = $('#failureAlert');
 	failureAlert.html(text);
-	failureAlert.removeClass('hidden');
+	failureAlert.removeClass('d-none');
 }
 
 function clearNotifications() {
 	var successAlert = $('#successAlert');
 	successAlert.text('');
-	successAlert.addClass('hidden');
+	successAlert.addClass('d-none');
 	var failureAlert = $('#failureAlert');
 	failureAlert.text('');
-	failureAlert.addClass('hidden');
+	failureAlert.addClass('d-none');
 }
 
 function startProcess(button) {
@@ -445,14 +445,14 @@ var currentRow = null;
 var tableData = new Map();
 
 function openForm(fieldId) {	
-	var creationForm = $('#form_' + fieldId);	
-	creationForm.removeClass('hidden');
-	
-	var creationFormActions = $('#form_actions_' + fieldId);	
-	creationFormActions.removeClass('hidden');
-	
-	var table = $('#content_' + fieldId);	
-	table.addClass('hidden');
+	var creationForm = $('#form_' + fieldId);
+	creationForm.removeClass('d-none');
+
+	var creationFormActions = $('#form_actions_' + fieldId);
+	creationFormActions.removeClass('d-none');
+
+	var table = $('#content_' + fieldId);
+	table.addClass('d-none');
 }
 
 function editItem(fieldId, rowId) {
@@ -506,7 +506,7 @@ function saveItem(fieldId) {
 			selectedRow = $('#hiddenRow').clone();
 			selectedRow.attr('id', rowId);
 			
-			selectedRow.removeClass('hidden');
+			selectedRow.removeClass('d-none');
 			
 			selectedRow.find('td').each(function () {
 		    	
@@ -547,14 +547,14 @@ function saveItem(fieldId) {
 }
 
 function closeCreationForm(fieldId) {
-	var creationForm = $('#form_' + fieldId);	
-	creationForm.addClass('hidden');
-	
-	var creationFormActions = $('#form_actions_' + fieldId);	
-	creationFormActions.addClass('hidden');
-	
-	var table = $('#content_' + fieldId);	
-	table.removeClass('hidden');
+	var creationForm = $('#form_' + fieldId);
+	creationForm.addClass('d-none');
+
+	var creationFormActions = $('#form_actions_' + fieldId);
+	creationFormActions.addClass('d-none');
+
+	var table = $('#content_' + fieldId);
+	table.removeClass('d-none');
 	
 	document.getElementById('creationform').reset();
 	currentRow = null;
